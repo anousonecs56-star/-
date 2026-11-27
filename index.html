@@ -1,0 +1,253 @@
+<!DOCTYPE html>
+<html lang="lo">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="ຄິວຖ່າຍ">
+<meta name="theme-color" content="#d9532b">
+<title>ຄິວວຽກຖ່າຍ</title>
+<style>
+:root{--bg:#f6f5f2;--card:#fff;--text:#1f1f1d;--muted:#6b6a65;--line:#e4e2dc;--accent:#d9532b;--ok:#2d7a4b;--wait:#b7791f;--blue:#2b6cb0;--red:#c0392b;color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#171716;--card:#222220;--text:#f0eee9;--muted:#a09e97;--line:#35342f;--accent:#f0764f;--ok:#5cc489;--wait:#e3a94a;--blue:#6cb2ff;--red:#ff7b6b;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#171716;--card:#222220;--text:#f0eee9;--muted:#a09e97;--line:#35342f;--accent:#f0764f;--ok:#5cc489;--wait:#e3a94a;--blue:#6cb2ff;--red:#ff7b6b;color-scheme:dark}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--text);font-family:"Noto Sans Lao","Phetsarath OT","Saysettha OT",system-ui,sans-serif;line-height:1.6}
+main{max-width:760px;margin:0 auto;padding:20px 16px 110px}
+h1{font-size:1.6rem;margin:0 0 4px}
+.sub{color:var(--muted);margin:0 0 14px;font-size:.95rem}
+.acts{display:flex;gap:8px;margin-bottom:14px;flex-wrap:wrap}
+.act{border:1px solid var(--accent);background:transparent;color:var(--accent);border-radius:10px;padding:8px 14px;font:inherit;cursor:pointer}
+.bar{display:flex;gap:8px;overflow-x:auto;padding-bottom:6px;margin-bottom:12px}
+.chip{border:1px solid var(--line);background:var(--card);color:var(--text);border-radius:999px;padding:6px 14px;font:inherit;font-size:.9rem;white-space:nowrap;cursor:pointer}
+.chip.on{background:var(--accent);border-color:var(--accent);color:#fff}
+input,textarea,select{width:100%;padding:10px 12px;border:1px solid var(--line);border-radius:10px;background:var(--card);color:var(--text);font:inherit}
+#q{margin-bottom:18px}
+.day{margin-bottom:24px}
+.dh{display:flex;align-items:baseline;gap:10px;border-bottom:2px solid var(--accent);padding-bottom:4px;margin-bottom:10px}
+.dh h2{margin:0;font-size:1.15rem}
+.dh span{color:var(--muted);font-size:.85rem}
+.job{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:12px 14px;margin-bottom:10px}
+.t{font-weight:600;font-size:1.05rem}
+.tag{display:inline-block;font-size:.78rem;border:1px solid currentColor;border-radius:999px;padding:0 8px;margin-left:6px;font-weight:500}
+.s1{color:var(--ok)}.s0{color:var(--wait)}.s2{color:var(--blue)}.s3{color:var(--wait)}.s4{color:var(--red)}
+.job.k2{opacity:.75}.job.k4{opacity:.6}.job.k4 .ttl{text-decoration:line-through}.job.k3{border-style:dashed}
+.qk{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}.qk button{border:1px solid var(--line);background:transparent;color:var(--text);border-radius:999px;padding:6px 12px;font:inherit;font-size:.85rem;cursor:pointer}
+.qk button.good{border-color:var(--ok);color:var(--ok)}.qk button.bad{border-color:var(--red);color:var(--red)}
+.two{display:flex;gap:10px}.tm{flex:1;display:flex;align-items:center;gap:5px}.tm span{color:var(--muted);font-size:.9rem}.tm select{padding:10px 4px}
+.rem{background:var(--card);border:1px solid var(--line);border-left:4px solid var(--accent);border-radius:10px;padding:10px 14px;margin-bottom:14px;font-size:.95rem}.rem b{display:block;margin-bottom:2px}
+.cols{display:flex;gap:18px;margin-top:4px}.cols>div{flex:1}
+.stp{display:flex;align-items:center;gap:12px}.stp button{width:44px;height:44px;border-radius:50%;border:1px solid var(--line);background:var(--card);color:var(--text);font-size:1.4rem;line-height:1;cursor:pointer}.stp span{min-width:2ch;text-align:center;font-size:1.25rem;font-weight:600}
+.sbar{display:flex;gap:8px;overflow-x:auto;padding-bottom:6px;margin-bottom:10px}.sbar .chip{font-size:.82rem}
+.meta{color:var(--muted);font-size:.9rem;margin-top:2px;white-space:pre-wrap}
+.ctl{display:flex;gap:14px;margin-top:8px}
+.ctl button{background:none;border:0;color:var(--muted);font:inherit;font-size:.85rem;cursor:pointer;padding:2px 0}
+.empty{color:var(--muted);text-align:center;padding:30px 0}
+.fab{position:fixed;right:18px;bottom:calc(18px + env(safe-area-inset-bottom,0px));width:60px;height:60px;border-radius:50%;border:0;background:var(--accent);color:#fff;font-size:2rem;line-height:1;box-shadow:0 4px 14px rgba(0,0,0,.3);cursor:pointer}
+.ov{position:fixed;inset:0;background:rgba(0,0,0,.5);display:none;align-items:flex-end;justify-content:center;z-index:20}
+.ov.on{display:flex}
+.sheet{background:var(--bg);width:100%;max-width:520px;border-radius:18px 18px 0 0;padding:18px 16px calc(18px + env(safe-area-inset-bottom,0px));max-height:92%;overflow-y:auto}
+.sheet h3{margin:0 0 12px}
+label{display:block;font-size:.88rem;color:var(--muted);margin:10px 0 4px}
+.row{display:flex;gap:10px;margin-top:14px;position:sticky;bottom:0;background:var(--bg);padding:10px 0 2px;border-top:1px solid var(--line)}
+.row button{flex:1;padding:12px;border-radius:10px;font:inherit;font-size:1rem;cursor:pointer}
+.save{background:var(--accent);color:#fff;border:0}
+.cancel{background:transparent;color:var(--text);border:1px solid var(--line)}
+.err{color:#c0392b;font-size:.88rem;margin-top:8px;min-height:1.2em}
+.toast{position:fixed;left:50%;bottom:calc(90px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);background:#222;color:#fff;padding:10px 18px;border-radius:999px;font-size:.95rem;opacity:0;pointer-events:none;transition:opacity .25s;z-index:30}.toast.on{opacity:1}
+.st{font-size:.8rem;color:var(--muted);margin:0 0 12px}.st.on{color:var(--ok)}.st.bad{color:#c0392b}
+.reset{background:none;border:0;color:var(--muted);font:inherit;font-size:.8rem;text-decoration:underline;cursor:pointer;margin-top:10px}
+@media print{.bar,#q,.acts,.fab,.ctl,.reset{display:none}body{background:#fff;color:#000}.job{break-inside:avoid}}
+</style>
+</head>
+<body>
+<main>
+<h1>📸 ຄິວວຽກຖ່າຍ</h1>
+<p class="sub">ກົດປຸ່ມ + ເພື່ອເພີ່ມງານ · ລຽງຕາມວັນທີອັດຕະໂນມັດ</p>
+<p class="st" id="st"></p>
+<div id="rem"></div>
+<div class="acts"><button class="act" id="cp">📋 ຄັດລອກເປັນຂໍ້ຄວາມ</button><button class="act" id="ics">📅 ເພີ່ມເຕືອນລົງປະຕິທິນ</button><button class="act" onclick="window.print()">🖨️ ບັນທຶກເປັນ PDF / ພິມ</button></div>
+<div class="sbar" id="sbar"></div>
+<div class="bar" id="bar"></div>
+<input id="q" type="search" placeholder="ຄົ້ນຫາຊື່ງານ, ສະຖານທີ່ ຫຼື ວັນທີ (ເຊັ່ນ 10/12/2026)…">
+<div id="list"></div>
+</main>
+<button class="fab" id="add" aria-label="ເພີ່ມງານ">+</button>
+
+<div class="ov" id="ov">
+<div class="sheet">
+<h3 id="ft">ເພີ່ມງານໃໝ່</h3>
+<label for="f_title">ຊື່ງານ *</label>
+<input id="f_title" placeholder="ເຊັ່ນ ງານດອງ, ງານຂຶ້ນເຮືອນໃໝ່">
+<label for="f_date">ວັນທີ / ເດືອນ / ປີ *</label>
+<input id="f_date" type="date">
+<label>ເວລາ (ຮູບແບບ 24 ຊົ່ວໂມງ)</label>
+<div class="two"><div class="tm"><span>ຈາກ</span><select id="f_t1h" aria-label="ຊົ່ວໂມງ"><option value="">--</option><option value="00">00</option><option value="01">01</option><option value="02">02</option><option value="03">03</option><option value="04">04</option><option value="05">05</option><option value="06">06</option><option value="07">07</option><option value="08">08</option><option value="09">09</option><option value="10">10</option><option value="11">11</option><option value="12">12</option><option value="13">13</option><option value="14">14</option><option value="15">15</option><option value="16">16</option><option value="17">17</option><option value="18">18</option><option value="19">19</option><option value="20">20</option><option value="21">21</option><option value="22">22</option><option value="23">23</option></select>:<select id="f_t1m" aria-label="ນາທີ"><option value="">--</option><option value="00">00</option><option value="05">05</option><option value="10">10</option><option value="15">15</option><option value="20">20</option><option value="25">25</option><option value="30">30</option><option value="35">35</option><option value="40">40</option><option value="45">45</option><option value="50">50</option><option value="55">55</option></select></div><div class="tm"><span>ຫາ</span><select id="f_t2h" aria-label="ຊົ່ວໂມງ"><option value="">--</option><option value="00">00</option><option value="01">01</option><option value="02">02</option><option value="03">03</option><option value="04">04</option><option value="05">05</option><option value="06">06</option><option value="07">07</option><option value="08">08</option><option value="09">09</option><option value="10">10</option><option value="11">11</option><option value="12">12</option><option value="13">13</option><option value="14">14</option><option value="15">15</option><option value="16">16</option><option value="17">17</option><option value="18">18</option><option value="19">19</option><option value="20">20</option><option value="21">21</option><option value="22">22</option><option value="23">23</option></select>:<select id="f_t2m" aria-label="ນາທີ"><option value="">--</option><option value="00">00</option><option value="05">05</option><option value="10">10</option><option value="15">15</option><option value="20">20</option><option value="25">25</option><option value="30">30</option><option value="35">35</option><option value="40">40</option><option value="45">45</option><option value="50">50</option><option value="55">55</option></select></div></div>
+<label for="f_loc">ສະຖານທີ່</label>
+<input id="f_loc" placeholder="ເຊັ່ນ ບ້ານ, ຮ້ານ, ໂຮງແຮມ">
+<div class="cols"><div><label>📷 ຊ່າງພາບ (ຄົນ)</label><div class="stp"><button type="button" data-k="np" data-n="-1">−</button><span id="v_np">0</span><button type="button" data-k="np" data-n="1">+</button></div></div>
+<div><label>🎥 ຊ່າງວິດີໂອ (ຄົນ)</label><div class="stp"><button type="button" data-k="nv" data-n="-1">−</button><span id="v_nv">0</span><button type="button" data-k="nv" data-n="1">+</button></div></div></div>
+<label for="f_note">ລາຍລະອຽດອື່ນໆ</label>
+<textarea id="f_note" rows="3" placeholder="ເວລາ, ທີມງານ, ຈຳນວນພາບ/ວິດີໂອ, ເບີໂທລູກຄ້າ…"></textarea>
+<label for="f_s">ສະຖານະ</label>
+<select id="f_s"><option value="1">ຢືນຢັນແລ້ວ</option><option value="0">ລໍຖ້າຢືນຢັນ</option><option value="2">ຖ່າຍສຳເລັດ</option><option value="3">ເລື່ອນງານ</option><option value="4">ຍົກເລີກ</option></select>
+<div class="err" id="err"></div>
+<div class="row"><button class="cancel" id="cx">ຍົກເລີກ</button><button class="save" id="sv">ບັນທຶກ</button></div>
+</div>
+</div>
+<div class="toast" id="toast"></div>
+
+<script>
+/* ===== ວາງຄ່າ firebaseConfig ຢູ່ບ່ອນນີ້ (ເບິ່ງຂັ້ນຕອນທີ່ຂ້ອຍບອກ) ===== */
+var CONFIG={apiKey:"AIzaSyDzove6ib7Z6ZPs0k2O6Ld0a8pUqkCxC54",authDomain:"photo-phompery.firebaseapp.com",projectId:"photo-phompery",appId:"1:298174084238:web:ccf7283348bc3aa35545df"};
+/* ============================================================== */
+var KEY="shootq_v1";
+var DEF=[
+{id:"a1",d:"2026-12-04",title:"ງານດອງ",loc:"ມູນເດິະໄນ",note:"",s:"1"},
+{id:"a2",d:"2026-12-10",title:"ງານຂຶ້ນເຮືອນໃໝ່",loc:"",note:"",s:"1"},
+{id:"a3",d:"2026-12-26",title:"ງານຂຶ້ນເຮືອນໃໝ່",loc:"",note:"",np:2,nv:1,s:"1"},
+{id:"a4",d:"2027-01-08",title:"ງານຂຶ້ນເຮືອນໃໝ່",loc:"",note:"",s:"1"},
+{id:"a5",d:"2027-01-17",title:"ງານດອງ",loc:"ເວີນຄຳ",note:"",s:"1"}
+];
+var TH=["ອາທິດ","ຈັນ","ອັງຄານ","ພຸດ","ພະຫັດ","ສຸກ","ເສົາ"];
+var MO=["ມັງກອນ","ກຸມພາ","ມີນາ","ເມສາ","ພຶດສະພາ","ມິຖຸນາ","ກໍລະກົດ","ສິງຫາ","ກັນຍາ","ຕຸລາ","ພະຈິກ","ທັນວາ"];
+function $(i){return document.getElementById(i)}
+var ST={"1":["ຢືນຢັນແລ້ວ","s1","✅"],"0":["ລໍຖ້າຢືນຢັນ","s0","⏳"],"2":["ຖ່າຍສຳເລັດ","s2","📷"],"3":["ເລື່ອນງານ","s3","🔄"],"4":["ຍົກເລີກ","s4","❌"]};
+var FG=[["all","ທັງໝົດ",null],["todo","ຍັງບໍ່ຖ່າຍ",["0","1"]],["2","ຖ່າຍສຳເລັດ",["2"]],["3","ເລື່ອນ",["3"]],["4","ຍົກເລີກ",["4"]]],fs="all";
+function inFg(j){for(var i=0;i<FG.length;i++){if(FG[i][0]===fs)return !FG[i][2]||FG[i][2].indexOf(j.s)>=0}return true}
+function sbar(){var h="";FG.forEach(function(g){var n=JOBS.filter(function(j){return j&&j.d&&j.title&&(!g[2]||g[2].indexOf(j.s)>=0)}).length;h+='<button class="chip'+(fs===g[0]?" on":"")+'" data-g="'+g[0]+'">'+g[1]+" ("+n+")</button>"});$("sbar").innerHTML=h;remind()}
+var NP=0,NV=0;
+function setCrew(){$("v_np").textContent=NP;$("v_nv").textContent=NV}
+function crewTxt(j){var a=[];if(+j.np)a.push("ຊ່າງພາບ "+j.np+" ຄົນ");if(+j.nv)a.push("ຊ່າງວິດີໂອ "+j.nv+" ຄົນ");return a.join(" · ")}
+function timeTxt(j){if(j.t1&&j.t2)return j.t1+" – "+j.t2;if(j.t1)return "ເລີ່ມ "+j.t1;if(j.t2)return "ເຖິງ "+j.t2;return ""}
+var JOBS=[],sel="all",editId=null,col=null,fdb=null,seeded=false;
+
+/* ---------- ການເກັບຂໍ້ມູນ ---------- */
+function localLoad(){try{var s=localStorage.getItem(KEY);if(s){var a=JSON.parse(s);if(Array.isArray(a))return a}}catch(e){}return JSON.parse(JSON.stringify(DEF))}
+function localSave(){try{localStorage.setItem(KEY,JSON.stringify(JOBS))}catch(e){}}
+function strip(o){var c={};for(var k in o)if(k!=="id")c[k]=o[k];return c}
+function put(o){
+ if(col)return col.doc(o.id).set(strip(o));
+ var f=false;JOBS.forEach(function(j,i){if(j.id===o.id){JOBS[i]=o;f=true}});if(!f)JOBS.push(o);localSave();return Promise.resolve()}
+function del(id){
+ if(col)return col.doc(id).delete();
+ JOBS=JOBS.filter(function(j){return j.id!==id});localSave();return Promise.resolve()}
+function setStatus(t,c){var e=$("st");e.textContent=t;e.className="st "+(c||"")}
+function loadScript(u){return new Promise(function(res,rej){var s=document.createElement("script");s.src=u;s.onload=res;s.onerror=rej;document.head.appendChild(s)})}
+function startLocal(msg){JOBS=localLoad();setStatus(msg||"⚪ ໂໝດໃນເຄື່ອງ: ຍັງບໍ່ໄດ້ເຊື່ອມຖານຂໍ້ມູນກາງ ງານທີ່ເພີ່ມຈະເຫັນສະເພາະເຄື່ອງນີ້");bar();render()}
+function startCloud(){
+ var base="https://www.gstatic.com/firebasejs/9.23.0/";
+ loadScript(base+"firebase-app-compat.js").then(function(){return loadScript(base+"firebase-firestore-compat.js")}).then(function(){
+  firebase.initializeApp(CONFIG);fdb=firebase.firestore();col=fdb.collection("jobs");
+  setStatus("⏳ ກຳລັງເຊື່ອມຕໍ່…");
+  col.onSnapshot(function(snap){
+   JOBS=snap.docs.map(function(d){return Object.assign({id:d.id},d.data())});
+   setStatus("🟢 ເຊື່ອມຕໍ່ແລ້ວ · ທຸກຄົນເຫັນການອັບເດດພ້ອມກັນ","on");bar();render();
+   if(!seeded&&snap.empty&&!snap.metadata.fromCache){seeded=true;
+    fdb.collection("meta").doc("init").get().then(function(m){if(!m.exists){var b=fdb.batch();DEF.forEach(function(j){b.set(col.doc(j.id),strip(j))});b.set(fdb.collection("meta").doc("init"),{at:Date.now()});return b.commit()}})}
+  },function(err){setStatus("🔴 ເຊື່ອມຕໍ່ບໍ່ໄດ້ (ກວດ Firestore Rules ແລະ ອິນເຕີເນັດ)","bad");console.error(err)});
+ }).catch(function(){col=null;startLocal("🔴 ໂຫຼດລະບົບເຊື່ອມຕໍ່ບໍ່ໄດ້ (ອາດບໍ່ມີອິນເຕີເນັດ) ໃຊ້ໂໝດໃນເຄື່ອງຊົ່ວຄາວ")})}
+
+/* ---------- ການສະແດງຜົນ ---------- */
+function fmt(d){var x=new Date(d+"T00:00:00");return "ວັນ"+TH[x.getDay()]+" ທີ "+x.getDate()+" "+MO[x.getMonth()]+" "+x.getFullYear()}
+function short(d){var x=new Date(d+"T00:00:00");return x.getDate()+"/"+(x.getMonth()+1)+"/"+String(x.getFullYear()).slice(2)}
+function esc(s){return String(s).replace(/[&<>"]/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]})}
+function setT(id,v){var h=$(id+"h"),m=$(id+"m");if(!v){h.value="";m.value="";return}var p=v.split(":");h.value=p[0];if(!m.querySelector('option[value="'+p[1]+'"]')){var o=document.createElement("option");o.value=p[1];o.textContent=p[1];m.appendChild(o)}m.value=p[1]}
+function getT(id){var h=$(id+"h").value,m=$(id+"m").value;return h?(h+":"+(m||"00")):""}
+function dayDiff(d){var p=d.split("-"),t=new Date();return Math.round((Date.UTC(+p[0],+p[1]-1,+p[2])-Date.UTC(t.getFullYear(),t.getMonth(),t.getDate()))/864e5)}
+function remind(){var h="",L=[];
+ sorted().forEach(function(j){if(j.s!=="0"&&j.s!=="1")return;var n=dayDiff(j.d);if(n>=0&&n<=2)L.push([n,j])});
+ if(L.length){h='<div class="rem"><b>⏰ ງານໃກ້ຮອດແລ້ວ</b>';
+  L.forEach(function(x){var j=x[1];h+="<div>"+(x[0]===0?"ມື້ນີ້":x[0]===1?"ມື້ອື່ນ":"ອີກ 2 ມື້")+" · "+esc(j.title)+(timeTxt(j)?" 🕐 "+esc(timeTxt(j)):"")+(j.loc?" 📍 "+esc(j.loc):"")+"</div>"});
+  h+="</div>"}
+ $("rem").innerHTML=h}
+function icsEsc(t){return String(t||"").replace(/\\/g,"\\\\").replace(/;/g,"\\;").replace(/,/g,"\\,").replace(/\n/g,"\\n")}
+function icsFor(list){
+ var L=["BEGIN:VCALENDAR","VERSION:2.0","PRODID:-//ShootQueue//LO","CALSCALE:GREGORIAN"];
+ var st=new Date().toISOString().replace(/[-:]/g,"").replace(/\.\d+/,"");
+ list.forEach(function(j){var d=j.d.replace(/-/g,""),timed=!!j.t1;
+  L.push("BEGIN:VEVENT","UID:"+j.id+"@shootq","DTSTAMP:"+st);
+  if(timed){L.push("DTSTART:"+d+"T"+j.t1.replace(":","")+"00");if(j.t2&&j.t2>j.t1)L.push("DTEND:"+d+"T"+j.t2.replace(":","")+"00")}
+  else L.push("DTSTART;VALUE=DATE:"+d);
+  L.push("SUMMARY:"+icsEsc("📸 "+j.title));
+  if(j.loc)L.push("LOCATION:"+icsEsc(j.loc));
+  var ds=[crewTxt(j),j.note].filter(Boolean).join(" · ");if(ds)L.push("DESCRIPTION:"+icsEsc(ds));
+  (timed?["-P2D","-P1D"]:["-PT39H","-PT15H"]).forEach(function(tr,i){
+   L.push("BEGIN:VALARM","ACTION:DISPLAY","DESCRIPTION:"+icsEsc((i===0?"ອີກ 2 ມື້: ":"ມື້ອື່ນ: ")+j.title),"TRIGGER:"+tr,"END:VALARM")});
+  L.push("END:VEVENT")});
+ L.push("END:VCALENDAR");return L.join("\r\n")+"\r\n"}
+function dl(name,text){var b=new Blob([text],{type:"text/calendar;charset=utf-8"}),a=document.createElement("a");a.href=URL.createObjectURL(b);a.download=name;document.body.appendChild(a);a.click();setTimeout(function(){URL.revokeObjectURL(a.href);a.remove()},1500)}
+function pad(n){return (n<10?"0":"")+n}
+function dq(k){var m=k.match(/^(\d{1,2})\s*[\/\-.]\s*(\d{1,2})(?:\s*[\/\-.]\s*(\d{2}|\d{4}))?$/);
+ if(m){var y=m[3]?(m[3].length===2?2000+(+m[3]):+m[3]):null;return {d:+m[1],m:+m[2],y:y}}
+ m=k.match(/^(\d{4})\s*[\/\-.]\s*(\d{1,2})\s*[\/\-.]\s*(\d{1,2})$/);
+ if(m)return {d:+m[3],m:+m[2],y:+m[1]};return null}
+function onDate(j,q){var p=j.d.split("-");return +p[2]===q.d&&+p[1]===q.m&&(q.y===null||+p[0]===q.y)}
+function matchQ(j,k){if(!k)return true;var q=dq(k);if(q)return onDate(j,q);
+ return ((j.title||"")+" "+(j.loc||"")+" "+(j.note||"")+" "+fmt(j.d)+" "+j.d).toLowerCase().indexOf(k)>=0}
+function sorted(){return JOBS.filter(function(j){return j&&j.d&&j.title}).sort(function(a,b){var x=a.d+" "+(a.t1||"99:99"),y=b.d+" "+(b.t1||"99:99");return x<y?-1:x>y?1:0})}
+function dates(){var o=[];sorted().forEach(function(j){if(o.indexOf(j.d)<0)o.push(j.d)});return o}
+function bar(){if(sel!=="all"&&dates().indexOf(sel)<0)sel="all";
+var h='<button class="chip'+(sel==="all"?' on':'')+'" data-d="all">ທັງໝົດ</button>';
+dates().forEach(function(d){h+='<button class="chip'+(sel===d?' on':'')+'" data-d="'+d+'">'+short(d)+'</button>'});
+$("bar").innerHTML=h}
+function render(){
+var k=$("q").value.trim().toLowerCase(),h="",S=sorted();
+dates().forEach(function(d){
+if(sel!=="all"&&sel!==d)return;
+var js=S.filter(function(j){return j.d===d&&inFg(j)&&matchQ(j,k)});
+if(!js.length)return;
+h+='<section class="day"><div class="dh"><h2>'+fmt(d)+'</h2><span>'+js.length+' ຄິວ</span></div>';
+js.forEach(function(j){var st=ST[j.s]||ST["1"];h+='<div class="job k'+j.s+'"><div class="t"><span class="ttl">'+esc(j.title)+'</span><span class="tag '+st[1]+'">'+st[2]+" "+st[0]+'</span></div>'
++(timeTxt(j)?'<div class="meta">🕐 '+esc(timeTxt(j))+'</div>':'')
++(j.loc?'<div class="meta">📍 '+esc(j.loc)+'</div>':'')
++(crewTxt(j)?'<div class="meta">👥 '+esc(crewTxt(j))+'</div>':'')
++(j.note?'<div class="meta">📝 '+esc(j.note)+'</div>':'')
++'<div class="ctl"><button data-a="e" data-id="'+esc(j.id)+'">✏️ ແກ້ໄຂ</button><button data-a="al" data-id="'+esc(j.id)+'">🔔 ເຕືອນ</button><button data-a="x" data-id="'+esc(j.id)+'">🗑️ ລຶບ</button></div></div>'});
+h+='</section>'});
+sbar();if(!h){var q=dq(k);
+ if(q&&!JOBS.some(function(j){return j&&j.d&&onDate(j,q)})){h='<div class="empty">📅 ວັນທີ '+q.d+"/"+q.m+(q.y?"/"+q.y:"")+' ຍັງບໍ່ມີງານ<br><b>✅ ວັນນີ້ວ່າງ</b></div>'}
+ else h='<div class="empty">ບໍ່ພົບຄິວງານ · ກົດ + ເພື່ອເພີ່ມ</div>'}
+$("list").innerHTML=h}
+function toast(m){var t=$("toast");t.textContent=m;t.classList.add("on");setTimeout(function(){t.classList.remove("on")},1800)}
+
+/* ---------- ຟອມ ---------- */
+function openForm(id){
+editId=id||null;var j=id?JOBS.filter(function(x){return x.id===id})[0]:null;
+$("ft").textContent=j?"ແກ້ໄຂງານ":"ເພີ່ມງານໃໝ່";
+$("f_title").value=j?j.title:"";$("f_date").value=j?j.d:"";$("f_loc").value=j?(j.loc||""):"";$("f_note").value=j?(j.note||""):"";$("f_s").value=j?j.s:"1";setT("f_t1",j?j.t1:"");setT("f_t2",j?j.t2:"");NP=j?(+j.np||0):0;NV=j?(+j.nv||0):0;setCrew();
+$("err").textContent="";$("ov").classList.add("on");setTimeout(function(){$("f_title").focus()},50)}
+function closeForm(){$("ov").classList.remove("on")}
+$("add").addEventListener("click",function(){openForm()});
+$("cx").addEventListener("click",closeForm);
+$("ov").addEventListener("click",function(e){var b=e.target.closest("[data-k]");if(!b)return;var d=+b.getAttribute("data-n");if(b.getAttribute("data-k")==="np")NP=Math.max(0,Math.min(99,NP+d));else NV=Math.max(0,Math.min(99,NV+d));setCrew()});
+$("ov").addEventListener("click",function(e){if(e.target===this)closeForm()});
+$("sv").addEventListener("click",function(){
+var t=$("f_title").value.trim(),d=$("f_date").value;
+if(!t){$("err").textContent="ກະລຸນາໃສ່ຊື່ງານ";return}
+if(!d){$("err").textContent="ກະລຸນາເລືອກວັນທີ";return}
+var o={id:editId||("n"+Date.now()+Math.floor(Math.random()*1000)),title:t,d:d,loc:$("f_loc").value.trim(),note:$("f_note").value.trim(),s:$("f_s").value,t1:getT("f_t1"),t2:getT("f_t2"),np:NP,nv:NV};
+closeForm();$("q").value="";sel="all";
+put(o).then(function(){bar();render();toast("✅ ບັນທຶກແລ້ວ")},function(){toast("❌ ບັນທຶກບໍ່ສຳເລັດ")})});
+$("list").addEventListener("click",function(e){var b=e.target.closest("button");if(!b)return;var id=b.getAttribute("data-id");
+var ac=b.getAttribute("data-a");
+if(ac==="e")openForm(id);
+else if(ac==="al"){var jx=JOBS.filter(function(x){return x.id===id})[0];if(jx){dl("shoot-"+jx.d+".ics",icsFor([jx]));toast("🔔 ເປີດໄຟລ໌ເພື່ອເພີ່ມລົງປະຕິທິນ")}}
+else if(b.getAttribute("data-a")==="x"&&confirm("ລຶບງານນີ້ບໍ? (ທຸກຄົນຈະບໍ່ເຫັນງານນີ້ອີກ)")){del(id).then(function(){bar();render();toast("ລຶບແລ້ວ")},function(){toast("❌ ລຶບບໍ່ສຳເລັດ")})}});
+$("sbar").addEventListener("click",function(e){var b=e.target.closest(".chip");if(!b)return;fs=b.getAttribute("data-g");render()});
+$("bar").addEventListener("click",function(e){var b=e.target.closest(".chip");if(!b)return;sel=b.getAttribute("data-d");bar();render()});
+$("q").addEventListener("input",function(){if(this.value.trim()){sel="all";bar()}render()});
+$("ics").addEventListener("click",function(){var L=sorted().filter(function(j){return (j.s==="0"||j.s==="1")&&dayDiff(j.d)>=0});if(!L.length){toast("ບໍ່ມີງານທີ່ຍັງບໍ່ຖ່າຍ");return}dl("shoot-queue.ics",icsFor(L));toast("🔔 ເປີດໄຟລ໌ເພື່ອເພີ່ມລົງປະຕິທິນ")});
+$("cp").addEventListener("click",function(){
+var t="📸 ຄິວວຽກຖ່າຍ\n";
+sorted().forEach(function(j){t+="\n"+fmt(j.d)+"\n• "+j.title+(timeTxt(j)?" 🕐 "+timeTxt(j):"")+(j.loc?" ("+j.loc+")":"")+(crewTxt(j)?" · "+crewTxt(j):"")+(j.note?" – "+j.note:"")+" "+(ST[j.s]||ST["1"])[2]+" "+(ST[j.s]||ST["1"])[0]+"\n"});
+var b=this;function ok(){b.textContent="✅ ຄັດລອກແລ້ວ"}
+function fb(){var a=document.createElement("textarea");a.value=t;document.body.appendChild(a);a.select();try{document.execCommand("copy");ok()}catch(e){}a.remove()}
+try{navigator.clipboard.writeText(t).then(ok,fb)}catch(e){fb()}});
+
+if(CONFIG.apiKey&&CONFIG.projectId){startCloud()}else{startLocal()}
+</script>
+</body>
+</html>
