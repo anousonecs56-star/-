@@ -118,7 +118,8 @@ var TH=["ອາທິດ","ຈັນ","ອັງຄານ","ພຸດ","ພະ�
 var MO=["ມັງກອນ","ກຸມພາ","ມີນາ","ເມສາ","ພຶດສະພາ","ມິຖຸນາ","ກໍລະກົດ","ສິງຫາ","ກັນຍາ","ຕຸລາ","ພະຈິກ","ທັນວາ"];
 function $(i){return document.getElementById(i)}
 var ST={"1":["ຢືນຢັນແລ້ວ","s1","✅"],"0":["ລໍຖ້າຢືນຢັນ","s0","⏳"],"2":["ຖ່າຍສຳເລັດ","s2","📷"],"3":["ເລື່ອນງານ","s3","🔄"],"4":["ຍົກເລີກ","s4","❌"]};
-var FG=[["all","ທັງໝົດ",null],["todo","ຍັງບໍ່ຖ່າຍ",["0","1"]],["2","ຖ່າຍສຳເລັດ",["2"]],["3","ເລື່ອນ",["3"]],["4","ຍົກເລີກ",["4"]]],fs="all";
+var FG=[["all","ທັງໝົດ",["0","1"]],["2","ຖ່າຍສຳເລັດ",["2"]],["3","ເລື່ອນ",["3"]],["4","ຍົກເລີກ",["4"]]],fs="all";
+function vis(j,k){return inFg(j)||(!!k&&fs==="all")}
 function inFg(j){for(var i=0;i<FG.length;i++){if(FG[i][0]===fs)return !FG[i][2]||FG[i][2].indexOf(j.s)>=0}return true}
 function sbar(){var h="";FG.forEach(function(g){var n=JOBS.filter(function(j){return j&&j.d&&j.title&&(!g[2]||g[2].indexOf(j.s)>=0)}).length;h+='<button class="chip'+(fs===g[0]?" on":"")+'" data-g="'+g[0]+'">'+g[1]+" ("+n+")</button>"});$("sbar").innerHTML=h;remind()}
 var NP=0,NV=0;
@@ -193,16 +194,16 @@ function onDate(j,q){var p=j.d.split("-");return +p[2]===q.d&&+p[1]===q.m&&(q.y=
 function matchQ(j,k){if(!k)return true;var q=dq(k);if(q)return onDate(j,q);
  return ((j.title||"")+" "+(j.loc||"")+" "+(j.note||"")+" "+fmt(j.d)+" "+j.d).toLowerCase().indexOf(k)>=0}
 function sorted(){return JOBS.filter(function(j){return j&&j.d&&j.title}).sort(function(a,b){var x=a.d+" "+(a.t1||"99:99"),y=b.d+" "+(b.t1||"99:99");return x<y?-1:x>y?1:0})}
-function dates(){var o=[];sorted().forEach(function(j){if(o.indexOf(j.d)<0)o.push(j.d)});return o}
+function dates(k){var o=[];sorted().forEach(function(j){if(vis(j,k)&&o.indexOf(j.d)<0)o.push(j.d)});return o}
 function bar(){if(sel!=="all"&&dates().indexOf(sel)<0)sel="all";
 var h='<button class="chip'+(sel==="all"?' on':'')+'" data-d="all">ທັງໝົດ</button>';
 dates().forEach(function(d){h+='<button class="chip'+(sel===d?' on':'')+'" data-d="'+d+'">'+short(d)+'</button>'});
 $("bar").innerHTML=h}
 function render(){
 var k=$("q").value.trim().toLowerCase(),h="",S=sorted();
-dates().forEach(function(d){
+dates(k).forEach(function(d){
 if(sel!=="all"&&sel!==d)return;
-var js=S.filter(function(j){return j.d===d&&inFg(j)&&matchQ(j,k)});
+var js=S.filter(function(j){return j.d===d&&vis(j,k)&&matchQ(j,k)});
 if(!js.length)return;
 h+='<section class="day"><div class="dh"><h2>'+fmt(d)+'</h2><span>'+js.length+' ຄິວ</span></div>';
 js.forEach(function(j){var st=ST[j.s]||ST["1"];h+='<div class="job k'+j.s+'"><div class="t"><span class="ttl">'+esc(j.title)+'</span><span class="tag '+st[1]+'">'+st[2]+" "+st[0]+'</span></div>'
@@ -214,6 +215,7 @@ js.forEach(function(j){var st=ST[j.s]||ST["1"];h+='<div class="job k'+j.s+'"><di
 +'<div class="ctl"><button data-a="e" data-id="'+esc(j.id)+'">✏️ ແກ້ໄຂ</button><button data-a="al" data-id="'+esc(j.id)+'">🔔 ເຕືອນ</button><button data-a="x" data-id="'+esc(j.id)+'">🗑️ ລຶບ</button></div></div>'});
 h+='</section>'});
 sbar();if(!h){var q=dq(k);
+ if(fs!=="all"&&!k){h='<div class="empty">'+({"2":"📷 ຍັງບໍ່ມີງານທີ່ຖ່າຍສຳເລັດ","3":"🔄 ຍັງບໍ່ມີງານທີ່ເລື່ອນ","4":"❌ ຍັງບໍ່ມີງານທີ່ຍົກເລີກ"}[fs]||"ບໍ່ມີງານ")+'</div>'}else
  if(q&&!JOBS.some(function(j){return j&&j.d&&onDate(j,q)})){h='<div class="empty">📅 ວັນທີ '+q.d+"/"+q.m+(q.y?"/"+q.y:"")+' ຍັງບໍ່ມີງານ<br><b>✅ ວັນນີ້ວ່າງ</b></div>'}
  else h='<div class="empty">ບໍ່ພົບຄິວງານ · ກົດ + ເພື່ອເພີ່ມ</div>'}
 $("list").innerHTML=h}
@@ -236,13 +238,13 @@ if(!t){$("err").textContent="ກະລຸນາໃສ່ຊື່ງານ";retu
 if(!d){$("err").textContent="ກະລຸນາເລືອກວັນທີ";return}
 var o={id:editId||("n"+Date.now()+Math.floor(Math.random()*1000)),title:t,d:d,loc:$("f_loc").value.trim(),map:fixUrl($("f_map").value),note:$("f_note").value.trim(),s:$("f_s").value,t1:getT("f_t1"),t2:getT("f_t2"),np:NP,nv:NV};
 closeForm();$("q").value="";sel="all";
-put(o).then(function(){bar();render();toast("✅ ບັນທຶກແລ້ວ")},function(){toast("❌ ບັນທຶກບໍ່ສຳເລັດ")})});
+put(o).then(function(){bar();render();toast({"2":"📷 ຖ່າຍສຳເລັດແລ້ວ · ຍ້າຍໄປຊ່ອງ ຖ່າຍສຳເລັດ","3":"🔄 ເລື່ອນງານແລ້ວ · ຍ້າຍໄປຊ່ອງ ເລື່ອນ","4":"❌ ຍົກເລີກແລ້ວ · ຍ້າຍໄປຊ່ອງ ຍົກເລີກ"}[o.s]||"✅ ບັນທຶກແລ້ວ")},function(){toast("❌ ບັນທຶກບໍ່ສຳເລັດ")})});
 $("list").addEventListener("click",function(e){var b=e.target.closest("button");if(!b)return;var id=b.getAttribute("data-id");
 var ac=b.getAttribute("data-a");
 if(ac==="e")openForm(id);
 else if(ac==="al"){var jx=JOBS.filter(function(x){return x.id===id})[0];if(jx){dl("shoot-"+jx.d+".ics",icsFor([jx]));toast("🔔 ເປີດໄຟລ໌ເພື່ອເພີ່ມລົງປະຕິທິນ")}}
 else if(b.getAttribute("data-a")==="x"&&confirm("ລຶບງານນີ້ບໍ? (ທຸກຄົນຈະບໍ່ເຫັນງານນີ້ອີກ)")){del(id).then(function(){bar();render();toast("ລຶບແລ້ວ")},function(){toast("❌ ລຶບບໍ່ສຳເລັດ")})}});
-$("sbar").addEventListener("click",function(e){var b=e.target.closest(".chip");if(!b)return;fs=b.getAttribute("data-g");render()});
+$("sbar").addEventListener("click",function(e){var b=e.target.closest(".chip");if(!b)return;fs=b.getAttribute("data-g");sel="all";bar();render()});
 $("bar").addEventListener("click",function(e){var b=e.target.closest(".chip");if(!b)return;sel=b.getAttribute("data-d");bar();render()});
 $("q").addEventListener("input",function(){if(this.value.trim()){sel="all";bar()}render()});
 $("ics").addEventListener("click",function(){var L=sorted().filter(function(j){return (j.s==="0"||j.s==="1")&&dayDiff(j.d)>=0});if(!L.length){toast("ບໍ່ມີງານທີ່ຍັງບໍ່ຖ່າຍ");return}dl("shoot-queue.ics",icsFor(L));toast("🔔 ເປີດໄຟລ໌ເພື່ອເພີ່ມລົງປະຕິທິນ")});
